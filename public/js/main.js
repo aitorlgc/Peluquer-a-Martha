@@ -33,6 +33,17 @@ mobileMenu?.querySelectorAll('a').forEach(link => {
   });
 });
 
+// Close mobile menu clicking outside
+document.addEventListener('click', (e) => {
+  if (mobileMenu?.classList.contains('open') &&
+      !mobileMenu.contains(e.target) &&
+      !hamburger?.contains(e.target)) {
+    hamburger?.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
 // Active nav link
 const currentPath = window.location.pathname;
 document.querySelectorAll('.navbar-links a, .mobile-menu a').forEach(link => {
