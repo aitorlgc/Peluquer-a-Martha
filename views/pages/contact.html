@@ -1,0 +1,155 @@
+{{> header}}
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="/">Inicio</a><span class="breadcrumb-sep">/</span><span>Contacto</span></div>
+    <h1>Contacta con<br /><span>Aqua Salón</span></h1>
+    <p>Estamos aquí para responder todas tus preguntas. No dudes en ponerte en contacto con nosotras.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- INFO -->
+      <div class="reveal-left">
+        <span class="section-label">Información</span>
+        <h2 style="margin-bottom:8px;">Cómo <span style="color:var(--aqua);font-style:italic;">encontrarnos</span></h2>
+        <div class="divider divider-left"></div>
+        <p style="color:var(--grey-600);margin-bottom:40px;line-height:1.8;">Visítanos, llámanos o escríbenos. Estaremos encantadas de atenderte y resolver cualquier duda sobre nuestros servicios.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Teléfono</label>
+              <a href="tel:{{settings.business.phone}}">{{settings.business.phone}}</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+            <div class="contact-item-text">
+              <label>WhatsApp</label>
+              <a href="https://wa.me/{{settings.business.whatsapp}}" target="_blank" rel="noopener">Escríbenos ahora</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Email</label>
+              <a href="mailto:{{settings.business.email}}">{{settings.business.email}}</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Dirección</label>
+              <span>{{settings.business.address}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-hours" style="margin-top:40px;">
+          <h4 style="margin-bottom:20px;"><i class="far fa-clock" style="color:var(--aqua);margin-right:8px;"></i>Horario</h4>
+          <div class="hours-list">
+            <div class="hours-row">
+              <span class="hours-day">Lunes — Miércoles</span>
+              <span>09:00 — 19:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Jueves — Viernes</span>
+              <span>09:00 — 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sábado</span>
+              <span>09:00 — 18:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Domingo</span>
+              <span class="hours-closed">Cerrado</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;">
+          {{#if settings.social.instagram}}
+          <a href="{{settings.social.instagram}}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">
+            <i class="fab fa-instagram"></i> Instagram
+          </a>
+          {{/if}}
+          {{#if settings.social.facebook}}
+          <a href="{{settings.social.facebook}}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+          {{/if}}
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-card reveal-right">
+        <h3 class="form-title">Envíanos un mensaje</h3>
+        <p class="form-subtitle">Responderemos en menos de 24 horas laborables.</p>
+
+        <div id="contactMessage" class="form-message"></div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre <span>*</span></label>
+              <input type="text" name="name" class="form-input" placeholder="Tu nombre completo" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span>*</span></label>
+              <input type="email" name="email" class="form-input" placeholder="tu@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" name="phone" class="form-input" placeholder="+34 600 000 000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Servicio de interés</label>
+              <select name="service" class="form-select">
+                <option value="">Selecciona un servicio</option>
+                <option>Corte femenino</option>
+                <option>Coloración</option>
+                <option>Balayage</option>
+                <option>Mechas</option>
+                <option>Tratamientos capilares</option>
+                <option>Peinado para evento</option>
+                <option>Novia</option>
+                <option>Alisado</option>
+                <option>Recuperación capilar</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje <span>*</span></label>
+            <textarea name="message" class="form-textarea" placeholder="Cuéntanos en qué podemos ayudarte..." required style="min-height:140px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit btn-lg">
+            <i class="fas fa-paper-plane"></i> Enviar mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div style="margin-top:70px;" class="reveal">
+      <h3 style="text-align:center;margin-bottom:32px;">Cómo <span style="color:var(--aqua);">llegar</span></h3>
+      <div class="map-container">
+        <iframe
+          src="{{settings.business.mapEmbed}}"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa Aqua Salón">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

@@ -1,0 +1,338 @@
+{{> header}}
+
+<!-- ═══ HERO ════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape hero-shape-3"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Peluquería Premium · Madrid
+      </div>
+      <h1 class="hero-title">
+        Tu belleza,<br />nuestra
+        <em>pasión.</em>
+      </h1>
+      <p class="hero-subtitle">Descubre el salón donde cada detalle importa. Expertos en coloración, cortes y tratamientos capilares de lujo.</p>
+      <div class="hero-actions">
+        <a href="/reservar" class="btn btn-primary btn-lg">
+          <i class="far fa-calendar-alt"></i>
+          Reservar Cita
+        </a>
+        <a href="/servicios" class="btn btn-outline btn-lg">
+          Ver Servicios
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ════════════════════════════════════════════════════ -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="grid-2">
+      <div class="about-image-wrap reveal-left">
+        <img src="/images/about-salon.jpg" alt="Interior del salón Aqua" loading="lazy"
+             onerror="this.style.height='550px';this.style.background='linear-gradient(135deg,#E8F9F9,#2DC4C4)';this.src='';" />
+        <div class="about-badge">
+          <div class="about-badge-number" data-count="{{settings.stats.yearsExperience}}" data-suffix="+">12+</div>
+          <div class="about-badge-text">Años de experiencia</div>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <span class="section-label">Sobre Nosotros</span>
+        <h2>Donde la belleza <span class="italic" style="color:var(--aqua)">cobra vida</span></h2>
+        <div class="divider divider-left"></div>
+        <p>En Aqua Salón creemos que cada cabello cuenta una historia única. Somos un equipo de estilistas apasionados comprometidos con ofrecerte la mejor experiencia de belleza en Madrid.</p>
+        <p>Nuestro salón fusiona el conocimiento técnico más avanzado con un ambiente íntimo y exclusivo, donde te sentirás especial desde el primer momento.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">✨</div>
+            <div class="about-feature-text">
+              <h4>Técnicas Premium</h4>
+              <p>Las últimas tendencias mundiales adaptadas a tu estilo</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🌿</div>
+            <div class="about-feature-text">
+              <h4>Productos de Lujo</h4>
+              <p>Solo marcas premium que cuidan y respetan tu cabello</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">💎</div>
+            <div class="about-feature-text">
+              <h4>Atención Personalizada</h4>
+              <p>Cada clienta es única y merece un servicio exclusivo</p>
+            </div>
+          </div>
+        </div>
+        <a href="/nosotros" class="btn btn-outline-dark" style="margin-top:32px;">
+          Conoce nuestra historia <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ════════════════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number" data-count="{{settings.stats.clientsServed}}">0</span>
+        <div class="stat-label">Clientas satisfechas</div>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <span class="stat-number" data-count="{{settings.stats.yearsExperience}}" data-suffix="+">0</span>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <span class="stat-number" data-count="{{settings.stats.satisfactionRate}}" data-suffix="%">0</span>
+        <div class="stat-label">Tasa de satisfacción</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <span class="stat-number" data-count="{{settings.stats.awardsWon}}">0</span>
+        <div class="stat-label">Premios obtenidos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ════════════════════════════════════════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Nuestros Servicios</span>
+      <h2 class="section-title">Servicios <span>excepcionales</span><br />para resultados perfectos</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Ofrecemos una gama completa de servicios de peluquería premium diseñados para realzar tu belleza natural.</p>
+    </div>
+
+    <div class="grid-3">
+      {{#each services}}
+      <div class="service-card reveal" data-category="{{category}}">
+        <div class="service-card-image">
+          {{#if image}}
+          <img src="{{image}}" alt="{{name}}" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="service-card-image-placeholder" style="display:none;">✂️</div>
+          {{else}}
+          <div class="service-card-image-placeholder">✂️</div>
+          {{/if}}
+          <span class="service-card-category">{{category}}</span>
+        </div>
+        <div class="service-card-body">
+          <h3>{{name}}</h3>
+          <p>{{description}}</p>
+          <div class="service-benefits">
+            {{#each benefits}}
+            <div class="service-benefit">{{this}}</div>
+            {{/each}}
+          </div>
+          <a href="/servicios/{{slug}}" class="btn btn-outline-aqua btn-sm">
+            Ver servicio <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    <div style="text-align:center;margin-top:50px;" class="reveal">
+      <a href="/servicios" class="btn btn-primary btn-lg">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ════════════════════════════════════════════ -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Opiniones</span>
+      <h2 class="section-title">Lo que dicen<br /><span>nuestras clientas</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">La mejor publicidad es la sonrisa de nuestras clientas satisfechas.</p>
+    </div>
+
+    <div class="testimonials-slider" id="testimonialSlider">
+      {{#each testimonials}}
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="testimonial-star">★</span>
+          <span class="testimonial-star">★</span>
+          <span class="testimonial-star">★</span>
+          <span class="testimonial-star">★</span>
+          <span class="testimonial-star">★</span>
+        </div>
+        <p class="testimonial-text">"{{text}}"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            {{#if avatar}}
+            <img src="{{avatar}}" alt="{{name}}" loading="lazy" />
+            {{else}}
+            {{name}}
+            {{/if}}
+          </div>
+          <div>
+            <div class="testimonial-name">{{name}}</div>
+            <div class="testimonial-service">{{service}}</div>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORKS ════════════════════════════════════════════════════ -->
+<section class="section" id="works" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Nuestros Trabajos</span>
+      <h2 class="section-title">Transformaciones<br /><span>reales</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Cada trabajo es una obra de arte. Descubre las transformaciones que hemos creado para nuestras clientas.</p>
+    </div>
+
+    <div class="works-grid">
+      {{#each works}}
+      <a href="/trabajos/{{slug}}" class="work-card reveal">
+        {{#if afterImage}}
+        <img class="work-card-image" src="{{afterImage}}" alt="{{title}}" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="work-card-placeholder" style="display:none;position:absolute;inset:0;">
+          <span style="font-size:3rem;">✂️</span>
+          <span>{{title}}</span>
+        </div>
+        {{else}}
+        <div class="work-card-placeholder" style="position:absolute;inset:0;">
+          <span style="font-size:3rem;">✂️</span>
+          <span>{{title}}</span>
+        </div>
+        {{/if}}
+        <div class="work-card-overlay">
+          <span class="work-card-category">{{category}}</span>
+          <h3 class="work-card-title">{{title}}</h3>
+          <span class="btn btn-primary btn-sm">Ver trabajo →</span>
+        </div>
+      </a>
+      {{/each}}
+    </div>
+
+    <div style="text-align:center;margin-top:50px;" class="reveal">
+      <a href="/trabajos" class="btn btn-outline-dark btn-lg">Ver todos los trabajos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ══════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container cta-content">
+    <div class="reveal">
+      <span class="section-label" style="color:var(--aqua-light);">¿Lista para tu cambio?</span>
+      <h2 class="cta-title">Tu transformación<br /><span>empieza aquí</span></h2>
+      <div class="divider"></div>
+      <p class="cta-desc">Reserva tu cita ahora y descubre por qué somos el salón de referencia en Madrid.</p>
+      <div class="cta-actions">
+        <a href="/reservar" class="btn btn-primary btn-lg">
+          <i class="far fa-calendar-alt"></i> Reservar Cita
+        </a>
+        <a href="https://wa.me/{{settings.business.whatsapp}}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT QUICK ════════════════════════════════════════════ -->
+<section class="section contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <span class="section-label">Contacto</span>
+        <h2>Estamos aquí<br /><span style="color:var(--aqua);font-style:italic;">para ti</span></h2>
+        <div class="divider divider-left"></div>
+        <p style="color:var(--grey-600);margin-bottom:32px;line-height:1.8;">¿Tienes alguna pregunta? No dudes en contactarnos. Estaremos encantadas de ayudarte.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Teléfono</label>
+              <a href="tel:{{settings.business.phone}}">{{settings.business.phone}}</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+            <div class="contact-item-text">
+              <label>WhatsApp</label>
+              <a href="https://wa.me/{{settings.business.whatsapp}}" target="_blank" rel="noopener">Escríbenos ahora</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Dirección</label>
+              <span>{{settings.business.address}}</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope" style="color:var(--aqua);"></i></div>
+            <div class="contact-item-text">
+              <label>Email</label>
+              <a href="mailto:{{settings.business.email}}">{{settings.business.email}}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal-right">
+        <h3 class="form-title">Envíanos un mensaje</h3>
+        <p class="form-subtitle">Responderemos en menos de 24 horas.</p>
+
+        <div id="contactMessage" class="form-message"></div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre <span>*</span></label>
+              <input type="text" name="name" class="form-input" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span>*</span></label>
+              <input type="email" name="email" class="form-input" placeholder="tu@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" name="phone" class="form-input" placeholder="+34 600 000 000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje <span>*</span></label>
+            <textarea name="message" class="form-textarea" placeholder="¿En qué podemos ayudarte?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            <i class="fas fa-paper-plane"></i> Enviar mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

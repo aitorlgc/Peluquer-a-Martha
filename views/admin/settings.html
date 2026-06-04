@@ -1,0 +1,118 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Configuración</h1>
+    <p>Ajusta la información de tu negocio y la web</p>
+  </div>
+</div>
+
+<form action="/admin/configuracion" method="POST" class="admin-form">
+  <!-- BUSINESS INFO -->
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-store"></i> Información del Negocio</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label" for="businessName">Nombre del salón</label>
+        <input type="text" id="businessName" name="businessName" class="admin-input" value="{{settings.business.name}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="tagline">Eslogan</label>
+        <input type="text" id="tagline" name="tagline" class="admin-input" value="{{settings.business.tagline}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="phone">Teléfono</label>
+        <input type="tel" id="phone" name="phone" class="admin-input" value="{{settings.business.phone}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="whatsapp">WhatsApp (solo números)</label>
+        <input type="text" id="whatsapp" name="whatsapp" class="admin-input" value="{{settings.business.whatsapp}}" placeholder="34612345678" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="email">Email</label>
+        <input type="email" id="email" name="email" class="admin-input" value="{{settings.business.email}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="address">Dirección</label>
+        <input type="text" id="address" name="address" class="admin-input" value="{{settings.business.address}}" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="description">Descripción del negocio</label>
+      <textarea id="description" name="description" class="admin-textarea">{{settings.business.description}}</textarea>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-chart-bar"></i> Estadísticas (aparecen en la web)</div>
+    <div class="form-grid form-grid-3">
+      <div class="form-group">
+        <label class="admin-label" for="clientsServed">Clientas atendidas</label>
+        <input type="number" id="clientsServed" name="clientsServed" class="admin-input" value="{{settings.stats.clientsServed}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="yearsExperience">Años de experiencia</label>
+        <input type="number" id="yearsExperience" name="yearsExperience" class="admin-input" value="{{settings.stats.yearsExperience}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="satisfactionRate">Satisfacción (%)</label>
+        <input type="number" id="satisfactionRate" name="satisfactionRate" class="admin-input" value="{{settings.stats.satisfactionRate}}" max="100" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="awardsWon">Premios</label>
+        <input type="number" id="awardsWon" name="awardsWon" class="admin-input" value="{{settings.stats.awardsWon}}" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-share-alt"></i> Redes Sociales</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label" for="instagram"><i class="fab fa-instagram"></i> Instagram</label>
+        <input type="url" id="instagram" name="instagram" class="admin-input" value="{{settings.social.instagram}}" placeholder="https://instagram.com/..." />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="facebook"><i class="fab fa-facebook-f"></i> Facebook</label>
+        <input type="url" id="facebook" name="facebook" class="admin-input" value="{{settings.social.facebook}}" placeholder="https://facebook.com/..." />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="tiktok"><i class="fab fa-tiktok"></i> TikTok</label>
+        <input type="url" id="tiktok" name="tiktok" class="admin-input" value="{{settings.social.tiktok}}" placeholder="https://tiktok.com/@..." />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="pinterest"><i class="fab fa-pinterest"></i> Pinterest</label>
+        <input type="url" id="pinterest" name="pinterest" class="admin-input" value="{{settings.social.pinterest}}" placeholder="https://pinterest.com/..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-search"></i> SEO</div>
+    <div class="form-group">
+      <label class="admin-label" for="seoTitle">Título SEO</label>
+      <input type="text" id="seoTitle" name="seoTitle" class="admin-input" value="{{settings.seo.title}}" />
+      <p class="form-hint">Máximo 60 caracteres recomendado</p>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="seoDescription">Meta descripción</label>
+      <textarea id="seoDescription" name="seoDescription" class="admin-textarea" style="min-height:80px;">{{settings.seo.description}}</textarea>
+      <p class="form-hint">Máximo 160 caracteres recomendado</p>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="seoKeywords">Palabras clave</label>
+      <input type="text" id="seoKeywords" name="seoKeywords" class="admin-input" value="{{settings.seo.keywords}}" />
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <button type="submit" class="header-btn header-btn-primary" style="border-radius:6px;padding:12px 28px;font-size:0.9rem;">
+      <i class="fas fa-save"></i> Guardar configuración
+    </button>
+  </div>
+</form>
+
+{{> admin-footer}}

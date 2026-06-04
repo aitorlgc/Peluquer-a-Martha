@@ -1,0 +1,76 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>{{#if appointment}}Editar Cita{{else}}Nueva Cita{{/if}}</h1>
+    <p>{{#if appointment}}Modifica los datos de la cita{{else}}Crear una nueva cita manualmente{{/if}}</p>
+  </div>
+  <a href="/admin/citas" class="header-btn" style="text-decoration:none;border-radius:6px;background:var(--grey-100);color:var(--grey-700);padding:8px 16px;font-weight:500;font-size:0.8rem;">
+    ← Volver a citas
+  </a>
+</div>
+
+<form action="{{#if appointment}}/admin/citas/{{appointment.id}}{{else}}/admin/citas{{/if}}" method="POST" class="admin-form">
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-user"></i> Datos del Cliente</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label" for="name">Nombre completo <span>*</span></label>
+        <input type="text" id="name" name="name" class="admin-input" value="{{appointment.name}}" required />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="phone">Teléfono <span>*</span></label>
+        <input type="tel" id="phone" name="phone" class="admin-input" value="{{appointment.phone}}" required />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="email">Email</label>
+        <input type="email" id="email" name="email" class="admin-input" value="{{appointment.email}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="service">Servicio <span>*</span></label>
+        <select id="service" name="service" class="admin-select" required>
+          <option value="">— Selecciona servicio —</option>
+          {{#each services}}
+          <option value="{{name}}">{{name}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title"><i class="far fa-calendar-alt"></i> Fecha y Estado</div>
+    <div class="form-grid form-grid-3">
+      <div class="form-group">
+        <label class="admin-label" for="scheduledDate">Fecha asignada</label>
+        <input type="date" id="scheduledDate" name="scheduledDate" class="admin-input" value="{{appointment.scheduledDate}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="scheduledTime">Hora asignada</label>
+        <input type="time" id="scheduledTime" name="scheduledTime" class="admin-input" value="{{appointment.scheduledTime}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="status">Estado</label>
+        <select id="status" name="status" class="admin-select">
+          <option value="pending">Pendiente</option>
+          <option value="confirmed">Confirmada</option>
+          <option value="completed">Completada</option>
+          <option value="cancelled">Cancelada</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="comments">Comentarios</label>
+      <textarea id="comments" name="comments" class="admin-textarea">{{appointment.comments}}</textarea>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <button type="submit" class="header-btn header-btn-primary" style="border-radius:6px;padding:10px 24px;">
+      <i class="fas fa-save"></i> Guardar cita
+    </button>
+    <a href="/admin/citas" style="text-decoration:none;" class="header-btn" style="background:var(--grey-100);color:var(--grey-700);">Cancelar</a>
+  </div>
+</form>
+
+{{> admin-footer}}

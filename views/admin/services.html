@@ -1,0 +1,89 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Servicios</h1>
+    <p>Gestiona el catálogo de servicios</p>
+  </div>
+  <a href="/admin/servicios/nuevo" class="header-btn header-btn-primary" style="text-decoration:none;border-radius:6px;">
+    <i class="fas fa-plus"></i> Nuevo Servicio
+  </a>
+</div>
+
+<div class="table-card">
+  <div class="table-header">
+    <div class="table-title">Catálogo de Servicios</div>
+    <input type="text" id="tableSearch" class="admin-input" placeholder="Buscar..." style="width:200px;" />
+  </div>
+  <div class="table-responsive">
+    {{#if services}}
+    <table>
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Destacado</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each services}}
+        <tr>
+          <td>
+            {{#if image}}
+            <img src="{{image}}" alt="{{name}}" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" />
+            {{else}}
+            <div style="width:50px;height:50px;background:var(--grey-100);border-radius:6px;display:flex;align-items:center;justify-content:center;">✂️</div>
+            {{/if}}
+          </td>
+          <td>
+            <div style="font-weight:600;">{{name}}</div>
+            <div style="font-size:0.75rem;color:var(--grey-400);">{{slug}}</div>
+          </td>
+          <td>{{category}}</td>
+          <td>
+            {{#if featured}}
+            <span class="badge badge-confirmed">★ Sí</span>
+            {{else}}
+            <span style="color:var(--grey-300);font-size:0.8rem;">No</span>
+            {{/if}}
+          </td>
+          <td>
+            {{#if active}}
+            <span class="badge badge-active">Activo</span>
+            {{else}}
+            <span class="badge badge-inactive">Inactivo</span>
+            {{/if}}
+          </td>
+          <td>
+            <div class="actions-cell">
+              <a href="/servicios/{{slug}}" target="_blank" class="action-btn action-btn-view">
+                <i class="fas fa-eye"></i>
+              </a>
+              <a href="/admin/servicios/{{id}}/editar" class="action-btn action-btn-edit">
+                <i class="fas fa-edit"></i> Editar
+              </a>
+              <form action="/admin/servicios/{{id}}/eliminar" method="POST" data-confirm="¿Eliminar este servicio?" style="display:inline;">
+                <button type="submit" class="action-btn action-btn-delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <div class="table-empty">
+      <span class="table-empty-icon">✂️</span>
+      No hay servicios.<br />
+      <a href="/admin/servicios/nuevo" style="color:var(--aqua);font-weight:600;">Crear el primero →</a>
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+{{> admin-footer}}

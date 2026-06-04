@@ -1,0 +1,90 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>{{#if service}}Editar Servicio{{else}}Nuevo Servicio{{/if}}</h1>
+  </div>
+  <a href="/admin/servicios" class="header-btn" style="text-decoration:none;border-radius:6px;background:var(--grey-100);color:var(--grey-700);padding:8px 16px;font-weight:500;font-size:0.8rem;">
+    ← Volver
+  </a>
+</div>
+
+<form action="{{#if service}}/admin/servicios/{{service.id}}{{else}}/admin/servicios{{/if}}" method="POST" enctype="multipart/form-data" class="admin-form">
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-info-circle"></i> Información del Servicio</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label" for="name">Nombre <span>*</span></label>
+        <input type="text" id="name" name="name" class="admin-input" value="{{service.name}}" required />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="category">Categoría</label>
+        <select id="category" name="category" class="admin-select">
+          <option value="corte">Corte</option>
+          <option value="color">Color</option>
+          <option value="tratamiento">Tratamiento</option>
+          <option value="peinado">Peinado</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="description">Descripción <span>*</span></label>
+      <textarea id="description" name="description" class="admin-textarea" required>{{service.description}}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="benefits">Beneficios <span class="form-hint" style="font-weight:400;">(uno por línea)</span></label>
+      <textarea id="benefits" name="benefits" class="admin-textarea" placeholder="Análisis personalizado&#10;Técnica premium&#10;Asesoría incluida">{{service.benefits}}</textarea>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-image"></i> Imagen</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label">Subir imagen</label>
+        <label class="image-upload-zone" for="imageFile" style="padding:20px;">
+          <input type="file" id="imageFile" name="image" accept="image/*" />
+          <span class="image-upload-icon" style="font-size:1.8rem;">📸</span>
+          <div class="image-upload-text"><strong>Haz clic</strong> para subir</div>
+        </label>
+        {{#if service.image}}
+        <div style="margin-top:12px;"><img src="{{service.image}}" style="height:80px;border-radius:8px;object-fit:cover;" /></div>
+        {{/if}}
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="imageUrl">O URL de imagen</label>
+        <input type="url" id="imageUrl" name="imageUrl" class="admin-input" value="{{service.image}}" placeholder="https://..." />
+        <p class="form-hint">Si subes una imagen, se usará en lugar de la URL.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-toggle-on"></i> Opciones</div>
+    <div class="form-grid">
+      <div class="toggle-group">
+        <label class="toggle">
+          <input type="checkbox" name="active" {{#if service.active}}checked{{/if}} {{#if !service}}checked{{/if}} />
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label">Activo (visible en web)</span>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle">
+          <input type="checkbox" name="featured" {{#if service.featured}}checked{{/if}} />
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label">Destacado en inicio</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <button type="submit" class="header-btn header-btn-primary" style="border-radius:6px;padding:10px 24px;">
+      <i class="fas fa-save"></i> Guardar
+    </button>
+    <a href="/admin/servicios" style="text-decoration:none;background:var(--grey-100);color:var(--grey-700);border-radius:6px;padding:10px 20px;font-size:0.8rem;font-weight:500;">Cancelar</a>
+  </div>
+</form>
+
+{{> admin-footer}}

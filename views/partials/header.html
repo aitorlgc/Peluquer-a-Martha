@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{settings.seo.title}}</title>
+  <meta name="description" content="{{settings.seo.description}}" />
+  <meta name="keywords" content="{{settings.seo.keywords}}" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{settings.seo.title}}" />
+  <meta property="og:description" content="{{settings.seo.description}}" />
+  <meta property="og:image" content="{{settings.seo.ogImage}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{settings.seo.title}}" />
+  <meta name="twitter:description" content="{{settings.seo.description}}" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "{{settings.business.name}}",
+    "description": "{{settings.business.description}}",
+    "telephone": "{{settings.business.phone}}",
+    "email": "{{settings.business.email}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{settings.business.address}}"
+    },
+    "priceRange": "€€",
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday"],"opens": "09:00","closes": "19:00"},
+      {"@type": "OpeningHoursSpecification","dayOfWeek": ["Thursday","Friday"],"opens": "09:00","closes": "20:00"},
+      {"@type": "OpeningHoursSpecification","dayOfWeek": ["Saturday"],"opens": "09:00","closes": "18:00"}
+    ]
+  }
+  </script>
+
+  <link rel="canonical" href="/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="navbar-logo">
+      <div class="logo-icon">💧</div>
+      <span>Aqua<span>.</span></span>
+    </a>
+    <div class="navbar-links">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/trabajos">Trabajos</a>
+      <a href="/nosotros">Nosotros</a>
+      <a href="/contacto">Contacto</a>
+      <a href="/reservar" class="navbar-cta">Reservar Cita</a>
+    </div>
+    <div class="navbar-hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Inicio</a>
+  <a href="/servicios">Servicios</a>
+  <a href="/trabajos">Trabajos</a>
+  <a href="/nosotros">Nosotros</a>
+  <a href="/contacto">Contacto</a>
+  <a href="/reservar" class="btn btn-primary">Reservar Cita</a>
+</div>

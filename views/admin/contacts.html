@@ -1,0 +1,66 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Mensajes de Contacto</h1>
+    <p>Todos los mensajes recibidos a través del formulario</p>
+  </div>
+  <input type="text" id="tableSearch" class="admin-input" placeholder="Buscar mensaje..." style="width:220px;" />
+</div>
+
+{{#if contacts}}
+<div>
+  {{#each contacts}}
+  <div class="contact-card {{#if !read}}unread{{/if}}">
+    <div class="contact-card-header">
+      <div>
+        <div class="contact-card-name">
+          {{#if !read}}<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--aqua);margin-right:6px;"></span>{{/if}}
+          {{name}}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        {{#if read}}
+        <span class="badge badge-read">Leído</span>
+        {{else}}
+        <span class="badge badge-unread">Nuevo</span>
+        {{/if}}
+        <span style="font-size:0.75rem;color:var(--grey-400);">{{createdAt}}</span>
+      </div>
+    </div>
+    <div class="contact-card-meta">
+      <span><i class="fas fa-envelope" style="color:var(--aqua);"></i> {{email}}</span>
+      {{#if phone}}<span><i class="fas fa-phone" style="color:var(--aqua);"></i> {{phone}}</span>{{/if}}
+      {{#if service}}<span><i class="fas fa-cut" style="color:var(--aqua);"></i> {{service}}</span>{{/if}}
+    </div>
+    <div class="contact-card-message">{{message}}</div>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <a href="mailto:{{email}}" class="action-btn action-btn-view">
+        <i class="fas fa-reply"></i> Responder
+      </a>
+      {{#if !read}}
+      <form action="/admin/contactos/{{id}}/leer" method="POST" style="display:inline;">
+        <button type="submit" class="action-btn action-btn-success">
+          <i class="fas fa-check"></i> Marcar leído
+        </button>
+      </form>
+      {{/if}}
+      <form action="/admin/contactos/{{id}}/eliminar" method="POST" data-confirm="¿Eliminar este mensaje?" style="display:inline;">
+        <button type="submit" class="action-btn action-btn-delete">
+          <i class="fas fa-trash"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+  {{/each}}
+</div>
+{{else}}
+<div class="table-card">
+  <div class="table-empty">
+    <span class="table-empty-icon">✉️</span>
+    No hay mensajes todavía
+  </div>
+</div>
+{{/if}}
+
+{{> admin-footer}}

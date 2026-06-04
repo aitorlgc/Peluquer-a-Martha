@@ -1,0 +1,88 @@
+{{> header}}
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="breadcrumb-sep">/</span>
+      <a href="/servicios">Servicios</a><span class="breadcrumb-sep">/</span>
+      <span>{{service.name}}</span>
+    </div>
+    <h1><span>{{service.name}}</span></h1>
+    <p>{{service.description}}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:start;">
+      <div class="reveal-left">
+        {{#if service.image}}
+        <div style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);">
+          <img src="{{service.image}}" alt="{{service.name}}" style="width:100%;height:500px;object-fit:cover;"
+               onerror="this.style.height='400px';this.style.background='linear-gradient(135deg,var(--aqua-pale),var(--aqua-ultra-pale))';this.src='';" />
+        </div>
+        {{else}}
+        <div style="height:400px;border-radius:var(--radius-xl);background:linear-gradient(135deg,var(--aqua-pale),var(--aqua-ultra-pale));display:flex;align-items:center;justify-content:center;font-size:5rem;">✂️</div>
+        {{/if}}
+      </div>
+      <div class="reveal-right">
+        <span class="chip" style="margin-bottom:16px;">{{service.category}}</span>
+        <h2 style="margin-bottom:16px;">{{service.name}}</h2>
+        <div class="divider divider-left"></div>
+        <p style="color:var(--grey-600);line-height:1.8;margin-bottom:32px;font-size:1.05rem;">{{service.description}}</p>
+
+        {{#if service.benefits}}
+        <h4 style="margin-bottom:16px;">¿Qué incluye?</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
+          {{#each service.benefits}}
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;background:var(--aqua-ultra-pale);border-radius:var(--radius);border-left:3px solid var(--aqua);">
+            <span style="color:var(--aqua);font-size:1.1rem;">✓</span>
+            <span>{{this}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
+
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/reservar?service={{service.slug}}" class="btn btn-primary btn-lg">
+            <i class="far fa-calendar-alt"></i> Reservar ahora
+          </a>
+          <a href="/contacto" class="btn btn-outline-dark">
+            Preguntar <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div style="margin-top:32px;padding:20px;background:var(--aqua-pale);border-radius:var(--radius);display:flex;align-items:center;gap:16px;">
+          <i class="fab fa-whatsapp" style="font-size:2rem;color:#25D366;"></i>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">¿Prefieres escribirnos?</div>
+            <a href="https://wa.me/{{settings.business.whatsapp}}" target="_blank" rel="noopener" style="color:var(--aqua);font-size:0.875rem;font-weight:500;">Contactar por WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{#if related}}
+    <div style="margin-top:80px;" class="reveal">
+      <h3 style="text-align:center;margin-bottom:40px;">Servicios relacionados</h3>
+      <div class="grid-3">
+        {{#each related}}
+        <div class="service-card">
+          <div class="service-card-image">
+            <div class="service-card-image-placeholder">✂️</div>
+            <span class="service-card-category">{{category}}</span>
+          </div>
+          <div class="service-card-body">
+            <h3>{{name}}</h3>
+            <p>{{description}}</p>
+            <a href="/servicios/{{slug}}" class="btn btn-outline-aqua btn-sm">Ver servicio →</a>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</section>
+
+{{> footer}}

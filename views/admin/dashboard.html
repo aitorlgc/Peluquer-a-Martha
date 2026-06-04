@@ -1,0 +1,157 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Dashboard</h1>
+    <p>Resumen general de Aqua Salón</p>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <a href="/admin/citas/nueva" class="header-btn header-btn-primary" style="text-decoration:none;border-radius:6px;">
+      <i class="far fa-calendar-plus"></i> Nueva Cita
+    </a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-card-header">
+      <span class="stat-card-label">Contactos</span>
+      <div class="stat-card-icon aqua"><i class="fas fa-envelope"></i></div>
+    </div>
+    <div class="stat-card-value">{{stats.totalContacts}}</div>
+    <div class="stat-card-sub">
+      {{#if stats.unreadContacts}}
+      <span>{{stats.unreadContacts}}</span> sin leer
+      {{else}}
+      Todos leídos ✓
+      {{/if}}
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-header">
+      <span class="stat-card-label">Citas</span>
+      <div class="stat-card-icon orange"><i class="far fa-calendar-alt"></i></div>
+    </div>
+    <div class="stat-card-value">{{stats.totalAppointments}}</div>
+    <div class="stat-card-sub">
+      <span>{{stats.pendingAppointments}}</span> pendientes
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-header">
+      <span class="stat-card-label">Trabajos</span>
+      <div class="stat-card-icon green"><i class="fas fa-images"></i></div>
+    </div>
+    <div class="stat-card-value">{{stats.totalWorks}}</div>
+    <div class="stat-card-sub">Publicados</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-header">
+      <span class="stat-card-label">Servicios</span>
+      <div class="stat-card-icon blue"><i class="fas fa-cut"></i></div>
+    </div>
+    <div class="stat-card-value">{{stats.totalServices}}</div>
+    <div class="stat-card-sub">Activos en web</div>
+  </div>
+</div>
+
+<!-- RECENT -->
+<div class="dashboard-grid">
+  <!-- RECENT APPOINTMENTS -->
+  <div class="table-card">
+    <div class="table-header">
+      <div>
+        <div class="table-title">Citas Recientes</div>
+        <div class="table-subtitle">Últimas solicitudes recibidas</div>
+      </div>
+      <a href="/admin/citas" style="font-size:0.8rem;color:var(--aqua);font-weight:600;text-decoration:none;">Ver todas →</a>
+    </div>
+    {{#if stats.recentAppointments}}
+    <div>
+      {{#each stats.recentAppointments}}
+      <div class="recent-item">
+        <div class="recent-item-avatar">{{name}}</div>
+        <div>
+          <div class="recent-item-name">{{name}}</div>
+          <div class="recent-item-sub">{{service}}</div>
+        </div>
+        <div class="recent-item-right">
+          <div style="margin-bottom:4px;">
+            {{#if status}}
+            <span class="badge badge-{{status}}">{{status}}</span>
+            {{/if}}
+          </div>
+          <div class="recent-item-date">{{createdAt}}</div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="table-empty">
+      <span class="table-empty-icon">📅</span>
+      No hay citas todavía
+    </div>
+    {{/if}}
+  </div>
+
+  <!-- RECENT CONTACTS -->
+  <div class="table-card">
+    <div class="table-header">
+      <div>
+        <div class="table-title">Contactos Recientes</div>
+        <div class="table-subtitle">Últimos mensajes recibidos</div>
+      </div>
+      <a href="/admin/contactos" style="font-size:0.8rem;color:var(--aqua);font-weight:600;text-decoration:none;">Ver todos →</a>
+    </div>
+    {{#if stats.recentContacts}}
+    <div>
+      {{#each stats.recentContacts}}
+      <div class="recent-item">
+        <div class="recent-item-avatar">{{name}}</div>
+        <div>
+          <div class="recent-item-name">{{name}}</div>
+          <div class="recent-item-sub">{{email}}</div>
+        </div>
+        <div class="recent-item-right">
+          <div style="margin-bottom:4px;">
+            {{#if read}}
+            <span class="badge badge-read">Leído</span>
+            {{else}}
+            <span class="badge badge-unread">Nuevo</span>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="table-empty">
+      <span class="table-empty-icon">✉️</span>
+      No hay mensajes todavía
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;">
+  <a href="/admin/trabajos/nuevo" style="text-decoration:none;background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius);padding:20px;text-align:center;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--aqua)'" onmouseout="this.style.borderColor='var(--grey-200)'">
+    <i class="fas fa-plus-circle" style="font-size:1.5rem;color:var(--aqua);display:block;margin-bottom:8px;"></i>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--grey-700);">Nuevo Trabajo</span>
+  </a>
+  <a href="/admin/servicios/nuevo" style="text-decoration:none;background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius);padding:20px;text-align:center;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--aqua)'" onmouseout="this.style.borderColor='var(--grey-200)'">
+    <i class="fas fa-cut" style="font-size:1.5rem;color:var(--aqua);display:block;margin-bottom:8px;"></i>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--grey-700);">Nuevo Servicio</span>
+  </a>
+  <a href="/admin/testimonios/nuevo" style="text-decoration:none;background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius);padding:20px;text-align:center;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--aqua)'" onmouseout="this.style.borderColor='var(--grey-200)'">
+    <i class="fas fa-star" style="font-size:1.5rem;color:var(--aqua);display:block;margin-bottom:8px;"></i>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--grey-700);">Nuevo Testimonio</span>
+  </a>
+  <a href="/admin/configuracion" style="text-decoration:none;background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius);padding:20px;text-align:center;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--aqua)'" onmouseout="this.style.borderColor='var(--grey-200)'">
+    <i class="fas fa-cog" style="font-size:1.5rem;color:var(--aqua);display:block;margin-bottom:8px;"></i>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--grey-700);">Configuración</span>
+  </a>
+</div>
+
+{{> admin-footer}}

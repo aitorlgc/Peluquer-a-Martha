@@ -1,0 +1,17 @@
+    </div><!-- /.admin-content -->
+  </main><!-- /.admin-main -->
+</div><!-- /.admin-layout -->
+<script src="/js/admin.js"></script>
+<script>
+// Highlight active sidebar link
+(function() {
+  const path = window.location.pathname;
+  document.querySelectorAll('.sidebar-link').forEach(link => {
+    if (link.getAttribute('href') === path || (link.getAttribute('href') !== '/admin/dashboard' && path.startsWith(link.getAttribute('href')))) {
+      link.classList.add('active');
+    }
+  });
+})();
+</script>
+</body>
+</html>

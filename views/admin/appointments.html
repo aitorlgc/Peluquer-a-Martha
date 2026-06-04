@@ -1,0 +1,90 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Gestión de Citas</h1>
+    <p>Administra todas las citas del salón</p>
+  </div>
+  <a href="/admin/citas/nueva" class="header-btn header-btn-primary" style="text-decoration:none;border-radius:6px;">
+    <i class="far fa-calendar-plus"></i> Nueva Cita
+  </a>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <span class="filter-label">Filtrar por:</span>
+  <a href="/admin/citas" class="filter-chip {{#if !activeStatus}}active{{/if}}">Todas</a>
+  <a href="/admin/citas?status=pending" class="filter-chip {{#if activeStatus}}active{{/if}}">Pendientes</a>
+  <a href="/admin/citas?status=confirmed" class="filter-chip">Confirmadas</a>
+  <a href="/admin/citas?status=completed" class="filter-chip">Completadas</a>
+  <a href="/admin/citas?status=cancelled" class="filter-chip">Canceladas</a>
+  <div style="margin-left:auto;">
+    <input type="text" id="tableSearch" class="admin-input" placeholder="Buscar..." style="width:200px;padding:8px 14px;" />
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-responsive">
+    {{#if appointments}}
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Servicio</th>
+          <th>Teléfono</th>
+          <th>Fecha Preferida</th>
+          <th>Cita Asignada</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each appointments}}
+        <tr>
+          <td>
+            <div style="font-weight:600;">{{name}}</div>
+            <div style="font-size:0.75rem;color:var(--grey-400);">{{email}}</div>
+          </td>
+          <td>{{service}}</td>
+          <td><a href="tel:{{phone}}" style="color:var(--aqua);font-weight:500;">{{phone}}</a></td>
+          <td>
+            <div>{{preferredDate}}</div>
+            <div style="font-size:0.75rem;color:var(--grey-400);">{{preferredTime}}</div>
+          </td>
+          <td>
+            {{#if scheduledDate}}
+            <div style="font-weight:600;color:var(--success);">{{scheduledDate}}</div>
+            <div style="font-size:0.75rem;color:var(--grey-400);">{{scheduledTime}}</div>
+            {{else}}
+            <span style="color:var(--grey-300);font-size:0.8rem;">Sin confirmar</span>
+            {{/if}}
+          </td>
+          <td>
+            <span class="badge badge-{{status}}">{{status}}</span>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <a href="/admin/citas/{{id}}/editar" class="action-btn action-btn-edit">
+                <i class="fas fa-edit"></i> Editar
+              </a>
+              <form action="/admin/citas/{{id}}/eliminar" method="POST" data-confirm="¿Eliminar esta cita? No se puede deshacer." style="display:inline;">
+                <button type="submit" class="action-btn action-btn-delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <div class="table-empty">
+      <span class="table-empty-icon">📅</span>
+      No hay citas para mostrar
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+{{> admin-footer}}

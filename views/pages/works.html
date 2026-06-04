@@ -1,0 +1,62 @@
+{{> header}}
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="/">Inicio</a><span class="breadcrumb-sep">/</span><span>Trabajos</span></div>
+    <h1>Nuestros <span>Trabajos</span></h1>
+    <p>Cada transformación es una historia. Descubre los resultados reales que conseguimos para nuestras clientas.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-tabs reveal">
+      <a href="/trabajos" class="filter-tab {{#if !activeCategory}}active{{/if}}">Todos</a>
+      {{#each categories}}
+      <a href="/trabajos?cat={{this}}" class="filter-tab {{#if activeCategory}}active{{/if}}">{{this}}</a>
+      {{/each}}
+    </div>
+
+    {{#if works}}
+    <div class="works-grid">
+      {{#each works}}
+      <a href="/trabajos/{{slug}}" class="work-card reveal" data-category="{{category}}">
+        {{#if afterImage}}
+        <img class="work-card-image" src="{{afterImage}}" alt="{{title}}" loading="lazy"
+             onerror="this.style.display='none';" />
+        {{/if}}
+        <div class="work-card-placeholder" style="position:absolute;inset:0;background:linear-gradient(135deg,var(--aqua-pale),var(--grey-100));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--aqua);">
+          <span style="font-size:3rem;">✂️</span>
+          <span style="font-family:var(--font-serif);font-size:1rem;color:var(--grey-600);text-align:center;padding:0 16px;">{{title}}</span>
+        </div>
+        <div class="work-card-overlay">
+          <span class="work-card-category">{{category}}</span>
+          <h3 class="work-card-title">{{title}}</h3>
+          <span class="btn btn-primary btn-sm">Ver trabajo →</span>
+        </div>
+      </a>
+      {{/each}}
+    </div>
+    {{else}}
+    <div style="text-align:center;padding:80px 0;">
+      <div style="font-size:4rem;margin-bottom:20px;">✂️</div>
+      <h3 style="margin-bottom:12px;">No hay trabajos en esta categoría</h3>
+      <p style="color:var(--grey-600);">Estamos preparando contenido nuevo. ¡Vuelve pronto!</p>
+      <a href="/trabajos" class="btn btn-primary" style="margin-top:24px;">Ver todos los trabajos</a>
+    </div>
+    {{/if}}
+
+    <!-- CTA -->
+    <div style="text-align:center;margin-top:70px;padding:60px;background:var(--charcoal);border-radius:var(--radius-xl);position:relative;overflow:hidden;" class="reveal">
+      <div style="position:relative;z-index:1;">
+        <h2 style="color:var(--white);margin-bottom:16px;">¿Quieres ser parte<br /><span style="color:var(--aqua);font-style:italic;">de nuestra galería?</span></h2>
+        <p style="color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 32px;line-height:1.7;">Reserva tu cita y comparte tu transformación con nosotras.</p>
+        <a href="/reservar" class="btn btn-primary btn-lg">
+          <i class="far fa-calendar-alt"></i> Reservar mi transformación
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

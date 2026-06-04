@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+  <defs>
+    <pattern id="p" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="30" cy="30" r="1" fill="white" opacity="0.5"/>
+      <circle cx="0" cy="0" r="1" fill="white" opacity="0.3"/>
+      <circle cx="60" cy="0" r="1" fill="white" opacity="0.3"/>
+      <circle cx="0" cy="60" r="1" fill="white" opacity="0.3"/>
+      <circle cx="60" cy="60" r="1" fill="white" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="60" height="60" fill="url(#p)"/>
+</svg>

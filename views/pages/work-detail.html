@@ -1,0 +1,111 @@
+{{> header}}
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="breadcrumb-sep">/</span>
+      <a href="/trabajos">Trabajos</a><span class="breadcrumb-sep">/</span>
+      <span>{{work.title}}</span>
+    </div>
+    <div><span class="chip" style="margin-bottom:16px;background:rgba(45,196,196,0.2);color:var(--aqua-light);">{{work.category}}</span></div>
+    <h1><span>{{work.title}}</span></h1>
+    <p>{{work.description}}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Before & After -->
+    {{#if work.hasBeforeAfter}}
+    <div class="reveal" style="margin-bottom:60px;">
+      <h3 style="text-align:center;margin-bottom:24px;">Antes &amp; Después</h3>
+      <div class="before-after">
+        <div class="before-after-side">
+          <span class="before-after-label">Antes</span>
+          <img src="{{work.beforeImage}}" alt="Antes - {{work.title}}" style="width:100%;height:400px;object-fit:cover;"
+               onerror="this.style.background='var(--grey-100)';this.src='';" />
+        </div>
+        <div class="before-after-side">
+          <span class="before-after-label after">Después</span>
+          <img src="{{work.afterImage}}" alt="Después - {{work.title}}" style="width:100%;height:400px;object-fit:cover;"
+               onerror="this.style.background='var(--aqua-pale)';this.src='';" data-lightbox />
+        </div>
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- Main content -->
+    <div class="grid-2" style="align-items:start;gap:60px;">
+      <div class="reveal-left">
+        <!-- Image Gallery -->
+        {{#if work.images}}
+        <div data-gallery style="display:flex;flex-direction:column;gap:16px;">
+          {{#each work.images}}
+          <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);">
+            <img src="{{this}}" alt="Galería" loading="lazy"
+                 style="width:100%;max-height:450px;object-fit:cover;cursor:pointer;" data-lightbox />
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+
+      <div class="reveal-right" style="position:sticky;top:100px;">
+        <span class="chip" style="margin-bottom:16px;">{{work.category}}</span>
+        <h2 style="margin-bottom:12px;">{{work.title}}</h2>
+        <p style="color:var(--grey-400);font-size:0.875rem;margin-bottom:24px;">
+          <i class="far fa-calendar-alt" style="color:var(--aqua);"></i> {{work.date}}
+        </p>
+        <div class="divider divider-left"></div>
+        <p style="color:var(--grey-600);line-height:1.8;font-size:1.05rem;margin-bottom:32px;">{{work.longDescription}}</p>
+
+        {{#if work.tags}}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;">
+          {{#each work.tags}}
+          <span class="chip">{{this}}</span>
+          {{/each}}
+        </div>
+        {{/if}}
+
+        <div style="background:var(--aqua-ultra-pale);border-radius:var(--radius-lg);padding:28px;">
+          <h4 style="margin-bottom:8px;">¿Te gusta este resultado?</h4>
+          <p style="color:var(--grey-600);font-size:0.875rem;margin-bottom:20px;line-height:1.6;">Reserva tu cita y consigue tu propia transformación.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="/reservar" class="btn btn-primary" style="justify-content:center;">
+              <i class="far fa-calendar-alt"></i> Reservar cita
+            </a>
+            <a href="https://wa.me/{{settings.business.whatsapp}}" class="btn btn-outline-aqua" style="justify-content:center;" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Works -->
+    {{#if related}}
+    <div style="margin-top:80px;" class="reveal">
+      <h3 style="text-align:center;margin-bottom:40px;">Trabajos similares</h3>
+      <div class="works-grid">
+        {{#each related}}
+        <a href="/trabajos/{{slug}}" class="work-card">
+          {{#if afterImage}}
+          <img class="work-card-image" src="{{afterImage}}" alt="{{title}}" loading="lazy" />
+          {{else}}
+          <div class="work-card-placeholder" style="position:absolute;inset:0;background:linear-gradient(135deg,var(--aqua-pale),var(--grey-100));display:flex;align-items:center;justify-content:center;font-size:3rem;">✂️</div>
+          {{/if}}
+          <div class="work-card-overlay">
+            <span class="work-card-category">{{category}}</span>
+            <h3 class="work-card-title">{{title}}</h3>
+            <span class="btn btn-primary btn-sm">Ver trabajo →</span>
+          </div>
+        </a>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</section>
+
+{{> footer}}

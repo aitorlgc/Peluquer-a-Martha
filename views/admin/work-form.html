@@ -1,0 +1,132 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>{{#if work}}Editar Trabajo{{else}}Nuevo Trabajo{{/if}}</h1>
+  </div>
+  <a href="/admin/trabajos" class="header-btn" style="text-decoration:none;border-radius:6px;background:var(--grey-100);color:var(--grey-700);padding:8px 16px;font-weight:500;font-size:0.8rem;">
+    ← Volver
+  </a>
+</div>
+
+<form action="{{#if work}}/admin/trabajos/{{work.id}}{{else}}/admin/trabajos{{/if}}" method="POST" enctype="multipart/form-data" class="admin-form">
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-info-circle"></i> Información</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="admin-label" for="title">Título <span>*</span></label>
+        <input type="text" id="title" name="title" class="admin-input" value="{{work.title}}" required placeholder="Ej: Balayage Melena Larga" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="category">Categoría</label>
+        <select id="category" name="category" class="admin-select">
+          <option value="balayage">Balayage</option>
+          <option value="coloracion">Coloración</option>
+          <option value="mechas">Mechas</option>
+          <option value="corte">Corte</option>
+          <option value="novias">Novias</option>
+          <option value="tratamiento">Tratamiento</option>
+          <option value="peinado">Peinado</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="date">Fecha</label>
+        <input type="date" id="date" name="date" class="admin-input" value="{{work.date}}" />
+      </div>
+      <div class="form-group">
+        <label class="admin-label" for="tags">Etiquetas <span class="form-hint" style="font-weight:400;">(separadas por coma)</span></label>
+        <input type="text" id="tags" name="tags" class="admin-input" value="{{work.tags}}" placeholder="balayage, castaño, melena larga" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="description">Descripción corta <span>*</span></label>
+      <textarea id="description" name="description" class="admin-textarea" style="min-height:80px;" required>{{work.description}}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="admin-label" for="longDescription">Descripción completa</label>
+      <textarea id="longDescription" name="longDescription" class="admin-textarea">{{work.longDescription}}</textarea>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-images"></i> Imágenes</div>
+    <label class="image-upload-zone" for="imagesInput">
+      <input type="file" id="imagesInput" name="images" multiple accept="image/*" />
+      <span class="image-upload-icon">📸</span>
+      <div class="image-upload-text">
+        <strong>Haz clic para subir imágenes</strong> o arrastra y suelta aquí
+      </div>
+      <div class="image-upload-hint">JPG, PNG o WebP — Máximo 10MB por imagen</div>
+    </label>
+    <div class="image-preview-grid" id="imagePreviewGrid">
+      {{#if work}}
+      {{#each work.images}}
+      <div class="image-preview-item">
+        <img src="{{this}}" alt="Imagen" />
+        <input type="hidden" name="keepImages" value="{{this}}" />
+        <button type="button" class="image-preview-remove" onclick="this.parentElement.remove()">×</button>
+      </div>
+      {{/each}}
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title"><i class="fas fa-toggle-on"></i> Publicación</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" name="published" {{#if work.published}}checked{{/if}} />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Publicado (visible en web)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" name="featured" {{#if work.featured}}checked{{/if}} />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Destacado (aparece en inicio)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" name="hasBeforeAfter" {{#if work.hasBeforeAfter}}checked{{/if}} />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Mostrar antes/después</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <button type="submit" class="header-btn header-btn-primary" style="border-radius:6px;padding:10px 24px;">
+      <i class="fas fa-save"></i> Guardar trabajo
+    </button>
+    <a href="/admin/trabajos" style="text-decoration:none;background:var(--grey-100);color:var(--grey-700);border-radius:6px;padding:10px 20px;font-size:0.8rem;font-weight:500;">Cancelar</a>
+  </div>
+</form>
+
+<script>
+const input = document.getElementById('imagesInput');
+const grid = document.getElementById('imagePreviewGrid');
+input?.addEventListener('change', () => {
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const item = document.createElement('div');
+      item.className = 'image-preview-item';
+      item.innerHTML = `<img src="${e.target.result}" /><button type="button" class="image-preview-remove" onclick="this.parentElement.remove()">×</button>`;
+      grid.appendChild(item);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+
+{{> admin-footer}}

@@ -1,0 +1,82 @@
+{{> admin-header}}
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Testimonios</h1>
+    <p>Gestiona las opiniones de clientes</p>
+  </div>
+  <a href="/admin/testimonios/nuevo" class="header-btn header-btn-primary" style="text-decoration:none;border-radius:6px;">
+    <i class="fas fa-plus"></i> Nuevo Testimonio
+  </a>
+</div>
+
+<div class="table-card">
+  <div class="table-header">
+    <div class="table-title">Todos los Testimonios</div>
+    <input type="text" id="tableSearch" class="admin-input" placeholder="Buscar..." style="width:200px;" />
+  </div>
+  <div class="table-responsive">
+    {{#if testimonials}}
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Valoración</th>
+          <th>Servicio</th>
+          <th>Fecha</th>
+          <th>Destacado</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each testimonials}}
+        <tr>
+          <td>
+            <div style="font-weight:600;">{{name}}</div>
+            <div style="font-size:0.75rem;color:var(--grey-400);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">"{{text}}"</div>
+          </td>
+          <td><span class="star-rating">★★★★★</span></td>
+          <td>{{service}}</td>
+          <td>{{date}}</td>
+          <td>
+            {{#if featured}}
+            <span class="badge badge-confirmed">★ Sí</span>
+            {{else}}
+            <span style="color:var(--grey-300);">No</span>
+            {{/if}}
+          </td>
+          <td>
+            {{#if active}}
+            <span class="badge badge-active">Activo</span>
+            {{else}}
+            <span class="badge badge-inactive">Inactivo</span>
+            {{/if}}
+          </td>
+          <td>
+            <div class="actions-cell">
+              <a href="/admin/testimonios/{{id}}/editar" class="action-btn action-btn-edit">
+                <i class="fas fa-edit"></i> Editar
+              </a>
+              <form action="/admin/testimonios/{{id}}/eliminar" method="POST" data-confirm="¿Eliminar este testimonio?" style="display:inline;">
+                <button type="submit" class="action-btn action-btn-delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <div class="table-empty">
+      <span class="table-empty-icon">⭐</span>
+      No hay testimonios.<br />
+      <a href="/admin/testimonios/nuevo" style="color:var(--aqua);font-weight:600;">Crear el primero →</a>
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+{{> admin-footer}}

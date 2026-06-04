@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Aqua Salón</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div class="admin-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">💧</div>
+      <div>
+        <div class="sidebar-brand-name">Aqua Salón</div>
+        <div class="sidebar-brand-sub">Panel Admin</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Principal</div>
+      <a href="/admin/dashboard" class="sidebar-link">
+        <i class="fas fa-th-large sidebar-link-icon"></i> Dashboard
+      </a>
+      <div class="sidebar-section-label">Gestión</div>
+      <a href="/admin/citas" class="sidebar-link">
+        <i class="far fa-calendar-alt sidebar-link-icon"></i> Citas
+      </a>
+      <a href="/admin/contactos" class="sidebar-link">
+        <i class="fas fa-envelope sidebar-link-icon"></i> Contactos
+      </a>
+      <a href="/admin/trabajos" class="sidebar-link">
+        <i class="fas fa-images sidebar-link-icon"></i> Trabajos
+      </a>
+      <a href="/admin/servicios" class="sidebar-link">
+        <i class="fas fa-cut sidebar-link-icon"></i> Servicios
+      </a>
+      <a href="/admin/testimonios" class="sidebar-link">
+        <i class="fas fa-star sidebar-link-icon"></i> Testimonios
+      </a>
+      <div class="sidebar-section-label">Sistema</div>
+      <a href="/admin/configuracion" class="sidebar-link">
+        <i class="fas fa-cog sidebar-link-icon"></i> Configuración
+      </a>
+      <a href="/" target="_blank" class="sidebar-link">
+        <i class="fas fa-external-link-alt sidebar-link-icon"></i> Ver web
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name">Administrador</div>
+          <div class="sidebar-user-role">Panel de control</div>
+        </div>
+        <form action="/admin/logout" method="POST" style="margin:0;">
+          <button type="submit" class="sidebar-logout" title="Cerrar sesión">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-header">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="header-title">Panel de Administración</div>
+      </div>
+      <div class="header-actions">
+        <a href="/reservar" target="_blank" class="header-btn header-btn-primary" style="text-decoration:none;">
+          <i class="far fa-calendar-alt"></i> Nueva cita
+        </a>
+        <a href="/" target="_blank" class="header-icon-btn" title="Ver web" style="text-decoration:none;">
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </header>
+    <div class="admin-content">

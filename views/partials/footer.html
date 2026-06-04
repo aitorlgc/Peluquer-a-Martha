@@ -1,0 +1,89 @@
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/{{settings.business.whatsapp}}?text=Hola,%20me%20gustar%C3%ADa%20pedir%20cita%20en%20Aqua%20Sal%C3%B3n"
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <div class="whatsapp-float-tooltip">¿Hablamos por WhatsApp?</div>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">Aqua<span>.</span></div>
+        <p class="footer-brand-desc">{{settings.business.tagline}}. Tu salón de confianza donde cada visita es una experiencia única de belleza y bienestar.</p>
+        <div class="footer-social">
+          {{#if settings.social.instagram}}
+          <a href="{{settings.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          {{/if}}
+          {{#if settings.social.facebook}}
+          <a href="{{settings.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          {{/if}}
+          {{#if settings.social.tiktok}}
+          <a href="{{settings.social.tiktok}}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          {{/if}}
+          {{#if settings.social.pinterest}}
+          <a href="{{settings.social.pinterest}}" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+          {{/if}}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Servicios</h4>
+        <div class="footer-links">
+          <a href="/servicios/corte-femenino">Corte Femenino</a>
+          <a href="/servicios/coloracion">Coloración</a>
+          <a href="/servicios/balayage">Balayage</a>
+          <a href="/servicios/mechas">Mechas</a>
+          <a href="/servicios/novias">Servicio Novia</a>
+          <a href="/servicios">Ver todos →</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Navegación</h4>
+        <div class="footer-links">
+          <a href="/">Inicio</a>
+          <a href="/servicios">Servicios</a>
+          <a href="/trabajos">Trabajos</a>
+          <a href="/nosotros">Nosotros</a>
+          <a href="/contacto">Contacto</a>
+          <a href="/reservar">Reservar Cita</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contacto</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone footer-contact-icon"></i>
+          <a href="tel:{{settings.business.phone}}">{{settings.business.phone}}</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope footer-contact-icon"></i>
+          <a href="mailto:{{settings.business.email}}">{{settings.business.email}}</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt footer-contact-icon"></i>
+          <span>{{settings.business.address}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 {{settings.business.name}}. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/robots.txt">Robots</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

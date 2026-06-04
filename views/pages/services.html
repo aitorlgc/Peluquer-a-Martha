@@ -1,0 +1,66 @@
+{{> header}}
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="/">Inicio</a><span class="breadcrumb-sep">/</span><span>Servicios</span></div>
+    <h1>Nuestros <span>Servicios</span></h1>
+    <p>Descubre nuestra gama completa de servicios de peluquería premium. Cada tratamiento es diseñado para realzar tu belleza natural.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="all">Todos</button>
+      {{#each categories}}
+      <button class="filter-tab" data-filter="{{this}}">{{this}}</button>
+      {{/each}}
+    </div>
+
+    <div class="grid-3">
+      {{#each services}}
+      <div class="service-card reveal" data-category="{{category}}">
+        <div class="service-card-image">
+          {{#if image}}
+          <img src="{{image}}" alt="{{name}}" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="service-card-image-placeholder" style="display:none;">✂️</div>
+          {{else}}
+          <div class="service-card-image-placeholder">✂️</div>
+          {{/if}}
+          <span class="service-card-category">{{category}}</span>
+        </div>
+        <div class="service-card-body">
+          <h3>{{name}}</h3>
+          <p>{{description}}</p>
+          <div class="service-benefits">
+            {{#each benefits}}
+            <div class="service-benefit">{{this}}</div>
+            {{/each}}
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/servicios/{{slug}}" class="btn btn-outline-aqua btn-sm">Ver más</a>
+            <a href="/reservar?service={{slug}}" class="btn btn-primary btn-sm">Reservar</a>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;margin-top:70px;padding:60px;background:var(--aqua-ultra-pale);border-radius:var(--radius-xl);" class="reveal">
+      <span class="section-label">¿No encuentras lo que buscas?</span>
+      <h2 style="margin:16px 0;">Contáctanos y<br /><span style="color:var(--aqua);">lo personalizamos</span></h2>
+      <p style="color:var(--grey-600);max-width:500px;margin:0 auto 32px;line-height:1.7;">Cada clienta es única. Consúltanos y crearemos el servicio perfecto para ti.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="/contacto" class="btn btn-primary">Contactar ahora</a>
+        <a href="https://wa.me/{{settings.business.whatsapp}}" class="btn btn-outline-dark" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}
