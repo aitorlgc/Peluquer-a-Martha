@@ -110,6 +110,34 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
 });
 
+// ─── HERO PARALLAX + FADE ON SCROLL ─────────────────────────────
+(function () {
+  const heroEl      = document.querySelector('.hero');
+  const heroBg      = document.querySelector('.hero-bg');
+  const heroContent = document.querySelector('.hero-content');
+  const heroScrollI = document.querySelector('.hero-scroll');
+  if (!heroEl || !heroBg) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroH   = heroEl.offsetHeight;
+    if (scrollY > heroH) return;
+
+    // background moves at 35% of scroll speed (parallax)
+    heroBg.style.transform = `translateY(${scrollY * 0.35}px)`;
+
+    // content fades out and drifts upward
+    const progress = scrollY / (heroH * 0.65);
+    if (heroContent) {
+      heroContent.style.opacity   = Math.max(0, 1 - progress * 1.4).toFixed(3);
+      heroContent.style.transform = `translateY(${scrollY * 0.12}px)`;
+    }
+    if (heroScrollI) {
+      heroScrollI.style.opacity = Math.max(0, 1 - progress * 5).toFixed(3);
+    }
+  }, { passive: true });
+})();
+
 // ─── PARALLAX ────────────────────────────────────────────────────
 const parallaxEls = document.querySelectorAll('[data-parallax]');
 if (parallaxEls.length) {

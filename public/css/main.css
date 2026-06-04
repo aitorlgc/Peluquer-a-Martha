@@ -143,14 +143,34 @@ p  { color: var(--grey-500); line-height: 1.75; }
   min-height: 100vh;
   display: flex; align-items: center;
   background: var(--black);
+  overflow: hidden;
 }
-/* elimina los divs de shapes/overlay/bg que quedaban del diseño anterior */
-.hero-bg, .hero-overlay, .hero-shapes, .hero-shape,
+.hero-bg {
+  position: absolute;
+  inset: -25% 0;
+  background-image: url('/images/hero/salon-bg.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  will-change: transform;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.52) 100%);
+  z-index: 1;
+}
+.hero-shapes, .hero-shape,
 .hero-gallery, .hero-gallery-col { display: none; }
 
 .hero-content {
   position: relative; z-index: 2;
   max-width: 680px; padding: 160px 0 100px;
+  animation: heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  will-change: opacity, transform;
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .hero-label {
   display: inline-flex; align-items: center; gap: 10px;
@@ -161,7 +181,6 @@ p  { color: var(--grey-500); line-height: 1.75; }
 .hero-label::before {
   content: ''; display: block; width: 28px; height: 1px; background: var(--aqua);
 }
-/* alias para el badge antiguo */
 .hero-badge { display: none; }
 .hero-title {
   font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 500;
@@ -178,8 +197,36 @@ p  { color: var(--grey-500); line-height: 1.75; }
   max-width: 460px; margin-bottom: 44px; line-height: 1.75;
 }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-scroll { display: none; }
-.hero-scroll-line { display: none; }
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 44px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  z-index: 3;
+  color: rgba(255,255,255,0.4);
+  font-family: var(--font-body);
+  font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+  will-change: opacity;
+}
+.hero-scroll-line {
+  width: 1px; height: 54px;
+  background: rgba(255,255,255,0.18);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute; top: -100%; left: 0;
+  width: 100%; height: 100%;
+  background: var(--aqua);
+  animation: scrollLineDrop 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes scrollLineDrop {
+  0%   { top: -100%; opacity: 1; }
+  80%  { top: 100%; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
 
 /* ─── BOTONES ─────────────────────────────────────────────────────── */
 .btn {
